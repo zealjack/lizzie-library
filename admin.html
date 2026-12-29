@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — Lizzie Makanja</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@500;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header id="site-header"></header>
+<main class="wrap admin" style="padding-top:50px">
+<div id="admin-denied" style="display:none;text-align:center;padding:60px 0">
+<h1>Dashboard</h1><p class="note">This area is for the site owner.</p>
+<p style="margin-top:18px"><a class="btn primary" href="login.html">Sign in</a></p></div>
+
+<div id="admin-ui" style="display:none">
+<h1 style="font-size:2.2rem">Dashboard</h1>
+<div id="admin-msg"></div>
+
+<section class="panel">
+<h2 id="form-title">Add a new writing</h2>
+<form id="post-form" style="max-width:none;margin:16px 0 0">
+<label class="upload">
+  <input type="file" id="file-input" accept=".txt,.md,.docx" hidden>
+  <span class="btn">⬆ Upload a file (.txt, .md, .docx)</span>
+  <small>or type / paste below</small>
+</label>
+<input name="title" placeholder="Title" maxlength="150" required>
+<select name="cat">
+<option value="love">Love Poem</option><option value="life">Life Story</option>
+<option value="heartbreak">Heartbreak Poem</option><option value="blog">Blog</option></select>
+<textarea name="body" placeholder="Write here…" style="min-height:260px" required></textarea>
+<div><button class="btn primary" type="submit" id="save-btn">Publish</button>
+<button class="btn" type="button" id="cancel-edit" style="display:none;margin-left:8px">Cancel</button></div>
+</form></section>
+
+<section class="panel">
+<div class="row"><h2>Your writings</h2><span class="note" style="margin:0"><span id="count">0</span> published</span></div>
+<div id="manage"></div></section>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="config.js"></script><script src="script.js"></script></body></html>
